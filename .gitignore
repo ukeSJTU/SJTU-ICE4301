@@ -1,0 +1,27 @@
+# 本地资料和放映文件
+/local/
+/handoff/
+/references/
+/archive/
+*.pptx
+*.mp4
+*.m4v
+*.mov
+
+# 生成文件
+/build/
+/main.pdf
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+*.xdv
+__pycache__/
+.venv/
+.DS_Store

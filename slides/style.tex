@@ -1,0 +1,41 @@
+% Coordinates below use a 16 x 9 cm page, with y increasing downwards.
+\definecolor{ink}{HTML}{211E37}
+\definecolor{purpleink}{HTML}{30276B}
+\definecolor{accent}{HTML}{5543C1}
+\definecolor{violet}{HTML}{7764D8}
+\definecolor{lavender}{HTML}{DDD8FF}
+\definecolor{ice}{HTML}{EFEAFF}
+\definecolor{wash}{HTML}{F7F6FE}
+\definecolor{soft}{HTML}{554F6B}
+\definecolor{linegray}{HTML}{CEC9E3}
+\definecolor{rust}{HTML}{B54224}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\newcommand{\sz}[1]{\fontsize{#1}{\fpeval{1.32*#1}}\selectfont}
+\newcommand{\bb}[1]{\textcolor{accent}{\textbf{#1}}}
+\definecolor{teal}{HTML}{087C72}
+\definecolor{mint}{HTML}{E0F2EE}
+\definecolor{slate}{HTML}{515B75}
+\tikzset{
+  txt/.style={inner sep=0pt,outer sep=0pt,font=\sz{8.6},text=ink,align=left},
+  sub/.style={font=\sz{8.35},text=slate},
+  emphatic/.style={font=\bfseries\sz{10.25},text=purpleink},
+  th/.style={font=\bfseries\sz{8.65},text=purpleink},
+  active/.style={line width=.85pt,draw=accent,-{Stealth[length=2mm,width=1.5mm]}},
+  fine/.style={draw=linegray,line width=.45pt}
+}
+\newcommand{\canvas}{\begin{tikzpicture}[remember picture,overlay]
+  \begin{scope}[shift={(current page.north west)},x=1cm,y=-1cm,every node/.style={txt}]}
+\newcommand{\finish}{\end{scope}\end{tikzpicture}}
+\newcommand{\lefttxt}[4][]{\node[anchor=west,#1] at (#2,#3) {#4};}
+\newcommand{\midtxt}[4][]{\node[align=center,#1] at (#2,#3) {#4};}
+\newcommand{\righttxt}[4][]{\node[anchor=east,#1] at (#2,#3) {#4};}
+% All content slides follow the approved architecture page.
+\newcommand{\pagehead}[1]{%
+  \lefttxt[font=\bfseries\sz{14.6},text=purpleink]{.51}{.56}{#1}
+  \draw[violet,line width=.7pt] (.52,1.04)--(15.48,1.04);}
+\newcommand{\lead}[1]{\lefttxt[font=\sz{8.8}]{.52}{1.53}{#1}}
+\newcommand{\ruleat}[1]{\draw[fine] (.52,#1)--(15.48,#1);}
+\newcommand{\diagram}[2]{\node[anchor=north] at (8,#2) {\includegraphics[width=15.04cm]{figures/pdf/DrugCoding-#1.pdf}};}
+\newcommand{\band}[2]{\fill[wash] (.49,#1) rectangle (15.51,#2);\ruleat{#1}}
+\newcommand{\pairband}[1]{\band{#1}{8.46}\draw[fine] (8,{#1+.24})--(8,8.22);}
+\newcommand{\tablerow}[2]{\fill[ice] (.5,#1) rectangle (15.5,#2);}

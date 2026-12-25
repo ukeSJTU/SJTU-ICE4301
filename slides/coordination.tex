@@ -1,0 +1,45 @@
+\begin{frame}[plain]
+\canvas
+\pagehead{工具调用完成后，结果能直接比较吗？}
+\lead{假设第二轮评估已经返回分数，但文件中仍是\bb{第一轮的分子编号}。程序需要确认分数对应哪一批分子。}
+\diagram{mismatch}{2.09}
+\tablerow{4.56}{5.26}
+\foreach \x/\s in {2.13/验收项目,6.16/核对依据,10.58/第一轮,13.85/第二轮}{
+  \midtxt[th]{\x}{4.91}{\s}}
+\foreach \y/\field/\basis/\value in {
+  5.62/分子编号/是否与本轮输入一致/R01-017,
+  6.35/数值字段/字段是否齐全、数值是否有效/有效,
+  7.08/输出文件/能否读取计算产物/可读取,
+  7.81/实际模型/是否与执行绑定一致/一致}{
+  \midtxt[font=\bfseries\sz{8.35}]{2.13}{\y}{\field}
+  \midtxt[sub]{6.16}{\y}{\basis}
+  \midtxt{10.58}{\y}{\value}
+  \ruleat{{\y+.365}}}
+\midtxt[font=\bfseries\sz{8.5},text=rust]{13.85}{5.62}{R01-017（错配）}
+\foreach \y/\s in {6.35/有效,7.08/可读取,7.81/一致}{\midtxt{13.85}{\y}{\s}}
+\finish
+\end{frame}
+
+\begin{frame}[plain]
+\canvas
+\pagehead{六类智能体的分工与权限}
+\lead{智能体共享任务状态。程序按角色提供\bb{当前任务所需的信息}，并限制每个阶段可以调用的工具。}
+\diagram{roles}{2.02}
+\lefttxt[font=\sz{8.55}]{.58}{7.98}{\bb{工具权限}\quad 科学执行智能体可调用指定工具。证据汇总智能体只读取已验收的记录，不能发起新的计算。}
+\finish
+\end{frame}
+
+\begin{frame}[plain]
+\canvas
+\pagehead{验收失败后的局部重试}
+\lead{程序记录出错的阶段、原因和执行状态。总协调智能体据此判断，\bb{能否只重试出错的任务}。}
+\diagram{recovery}{2.17}
+\pairband{6.12}
+\lefttxt[emphatic]{.83}{6.65}{可以局部修正}
+\lefttxt{.83}{7.31}{保留第一轮结果，只重新委派第二轮计算。}
+\lefttxt{.83}{7.91}{两轮结果都通过验收后，再启动比较任务。}
+\lefttxt[emphatic]{8.35}{6.65}{缺少证据或执行状态未知}
+\lefttxt{8.35}{7.31}{系统将问题标记为未解决，暂停依赖该结果的任务。}
+\lefttxt{8.35}{7.91}{其他独立任务仍可检查输入是否就绪。}
+\finish
+\end{frame}

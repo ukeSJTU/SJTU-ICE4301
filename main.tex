@@ -1,0 +1,30 @@
+% !TeX program = xelatex
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{fontspec,xeCJK,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usefonttheme{professionalfonts}
+% Prefer the system presentation fonts, with TeX Live fallbacks.
+\IfFontExistsTF{Helvetica Neue}{
+  \setsansfont{Helvetica Neue}[BoldFont=Helvetica Neue Bold]
+}{
+  \setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+}
+\setmonofont{texgyrecursor-regular.otf}[BoldFont=texgyrecursor-bold.otf]
+\IfFontExistsTF{PingFang SC Semibold}{
+  \setCJKsansfont{PingFang SC}[BoldFont=PingFang SC Semibold]
+  \setCJKmainfont{PingFang SC}[BoldFont=PingFang SC Semibold]
+}{
+  \setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+  \setCJKmainfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+}
+\setCJKmonofont{FandolHei-Regular.otf}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{}
+\hypersetup{pdftitle={DrugCoding 中的多智能体协作与自适应模型路由},pdfauthor={张雨龙、吕明熹}}
+\input{slides/style}
+\begin{document}
+\input{slides/intro}
+\input{slides/coordination}
+\input{slides/routing}
+\input{slides/evaluation}
+\end{document}

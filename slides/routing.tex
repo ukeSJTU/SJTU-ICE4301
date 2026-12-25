@@ -1,0 +1,49 @@
+\begin{frame}[plain]
+\canvas
+\pagehead{自适应模型路由（一）\quad 按科学适用性排序}
+\lead{以\bb{亲和力预测}为例，三个专业模型都能估计候选分子与目标蛋白的结合强度。路由智能体怎样给出推荐？}
+\diagram{ranking}{2.08}
+\band{6.32}{8.45}
+\lefttxt[font=\bfseries\sz{8.6},text=purpleink]{.84}{6.90}{比较依据}
+\lefttxt{2.78}{6.90}{路由智能体在独立会话中读取任务描述、模型适用范围和已有评测结果。}
+\draw[fine] (.86,7.38)--(15.12,7.38);
+\lefttxt[font=\bfseries\sz{8.6},text=purpleink]{.84}{7.88}{排序范围}
+\lefttxt{2.78}{7.88}{部署难度、延迟和资源成本不参与科学排序。只有一个候选模型时，系统跳过排序。}
+\finish
+\end{frame}
+
+\begin{frame}[plain]
+\canvas
+\pagehead{自适应模型路由（二）\quad 检查执行资格并绑定模型}
+\lead{执行层按推荐顺序自动绑定\bb{第一个满足全部条件的模型}。如果所有候选都不合格，系统就不发起计算。}
+\lefttxt[emphatic]{.55}{2.24}{执行资格检查}
+\righttxt[sub]{15.44}{2.24}{假设推荐顺序为 A、B、C}
+\tablerow{2.62}{3.30}
+\foreach \x/\lab in {1.58/推荐排名,3.69/候选模型,5.88/输入格式,8.04/执行权限,10.20/接口兼容性,12.35/运行环境,14.47/执行决定}{
+  \midtxt[th]{\x}{2.96}{\lab}}
+\fill[mint] (.5,4.04) rectangle (15.5,4.78);
+\foreach \y/\rank/\model/\avail/\action/\col in {3.67/1/A/不可用/跳过/rust,4.41/2/B/可用/绑定/teal,5.15/3/C/可用/备选/soft}{
+  \midtxt{1.58}{\y}{\rank}
+  \midtxt[font=\bfseries\sz{9.2}]{3.69}{\y}{\model}
+  \midtxt{5.88}{\y}{符合}
+  \midtxt{8.04}{\y}{已授权}
+  \midtxt{10.20}{\y}{兼容}
+  \midtxt[text=\col]{12.35}{\y}{\avail}
+  \midtxt[font=\bfseries\sz{8.8},text=\col]{14.47}{\y}{\action}}
+\ruleat{5.52}
+\lefttxt[emphatic]{.55}{6.1}{执行回执核对}
+\diagram{receipt}{6.47}
+\finish
+\end{frame}
+
+\begin{frame}[plain]
+\canvas
+\IfFileExists{build/handoff.jpg}{
+  % Keep the PDF link just inside the page bounds after unit conversion.
+  \node at (8,4.5) {\href{run:handoff.mp4}{\includegraphics[width=15.999cm]{build/handoff.jpg}}};
+}{
+  \pagehead{多肽设计与筛选}
+  \node at (8,4.9) {\includegraphics[width=15.04cm]{figures/pdf/DrugCoding-cycle.pdf}};
+}
+\finish
+\end{frame}

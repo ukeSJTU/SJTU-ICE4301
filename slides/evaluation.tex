@@ -1,0 +1,74 @@
+\begin{frame}[plain]
+\canvas
+\pagehead{平均通过率领先 Codex 9.24 个百分点}
+\lead{在 M-TCDD 的 1,250 段多轮对话中，DrugCoding 在 \bb{7 种底层语言模型}配置下的会话通过率均排名第一。}
+\lefttxt[sub]{.85}{2.42}{评测覆盖 8 类工具接口。每段对话只提交一次，所有步骤的工具、顺序和参数都匹配才算通过。}
+\fill[ice] (5.48,3.04) rectangle (8.19,8.2);
+\foreach \x/\lab in {6.84/DrugCoding,9.25/Codex,11.85/Claude Code,14.27/Kimi}{
+  \midtxt[font=\bfseries\sz{9.1}]{\x}{3.36}{\lab}}
+\lefttxt[sub]{.92}{3.36}{会话通过率（\%）}
+\draw[draw=soft] (.85,3.72)--(15.15,3.72);
+\foreach \y/\model/\dc/\cod/\cld/\kim in {
+  4.06/DeepSeek-V4-Flash/97.36/81.28/80.00/87.28,
+  4.57/Claude Sonnet 5/96.64/90.16/87.92/90.80,
+  5.08/Qwen 3.5/95.36/84.56/83.68/74.00,
+  5.59/GPT-5.6-Sol/98.40/83.52/84.00/81.20,
+  6.10/Qwen 3.8 Max/96.32/94.00/92.72/92.48,
+  6.61/Qwen 3.5-35B-A3B/97.76/85.92/82.72/74.24,
+  7.12/Kimi K3/99.60/97.36/98.32/96.80}{
+  \lefttxt[font=\sz{9.2}]{.92}{\y}{\model}
+  \midtxt[font=\bfseries\sz{9.25},text=accent]{6.84}{\y}{\dc}
+  \midtxt[font=\sz{9.25}]{9.25}{\y}{\cod}
+  \midtxt[font=\sz{9.25}]{11.85}{\y}{\cld}
+  \midtxt[font=\sz{9.25}]{14.27}{\y}{\kim}
+}
+\draw[draw=soft] (.85,7.47)--(15.15,7.47);
+\lefttxt[font=\bfseries\sz{9.5}]{.92}{7.84}{平均}
+\foreach \x/\val in {6.84/97.35,9.25/88.11,11.85/87.05,14.27/85.26}{\midtxt[font=\bfseries\sz{10}]{\x}{7.84}{\val}}
+\finish
+\end{frame}
+
+\begin{frame}[plain]
+\canvas
+\pagehead{工具调用错误与多智能体消融}
+\lead{先比较两个系统的\bb{参数错误次数}，再固定底层语言模型，考察多智能体协作对会话通过率的影响。}
+\draw[fine] (8,2.58)--(8,8.04);
+\lefttxt[emphatic]{.85}{2.97}{仅因参数不匹配而失败的会话}
+\lefttxt[sub]{.85}{3.67}{工具序列正确，7 组实验合计}
+\foreach \y/\name/\val/\col in {4.84/Codex/611/soft,6.02/DrugCoding/132/accent}{
+   \lefttxt[font=\bfseries\sz{9.25}]{.85}{\y}{\name}
+   \fill[\col] (3.22,{\y-.16}) rectangle ({3.22+3.35*\val/611},{\y+.16});
+   \lefttxt[font=\bfseries\sz{10},text=\col]{3.4+3.35*\val/611}{\y}{\val}
+}
+\lefttxt[font=\sz{9.1},text=soft]{.85}{7.65}{DrugCoding 比 Codex 少 \bb{479 次}此类失败}
+\lefttxt[emphatic]{8.67}{2.97}{多智能体增益最大的配置}
+\lefttxt[sub]{8.67}{3.67}{GPT-5.6-Sol\quad 会话通过率}
+\draw[active] (9.51,6.01)--(14.12,4.89);
+\fill[soft] (9.51,6.01) circle (2.6pt);
+\fill[accent] (14.12,4.89) circle (2.6pt);
+\midtxt[font=\bfseries\sz{11}]{9.51}{5.53}{92.16\%}
+\midtxt[font=\bfseries\sz{11},text=accent]{14.12}{4.42}{98.40\%}
+\midtxt[sub]{9.51}{6.55}{单智能体}
+\midtxt[sub]{14.12}{5.44}{多智能体}
+\lefttxt[font=\sz{9.1},text=soft]{8.67}{7.65}{该配置通过率提升\quad \bb{6.24 个百分点}}
+\finish
+\end{frame}
+
+\begin{frame}[plain]
+\canvas
+\pagehead{研究展望\quad 从计算设计到实验验证}
+\lead{下一步，我们希望把\bb{实验反馈}引入研究计划，在真实科研任务中评估多智能体协作与模型路由的效果。}
+\diagram{outlook}{2.02}
+\tablerow{5.61}{6.31}
+\foreach \x/\what in {2.03/评估维度,6.18/研究问题,12.16/拟记录的指标}{
+  \midtxt[th]{\x}{5.96}{\what}}
+\foreach \y/\axis/\question/\metric in {
+  6.82/研究效率/任务耗时和人工干预能否减少？/任务总耗时、人工干预次数,
+  7.84/结果可复现性/输入和配置相同时，结果能否复现？/多次运行的结果差异和执行记录}{
+  \midtxt[font=\bfseries\sz{8.7},text=purpleink]{2.03}{\y}{\axis}
+  \midtxt[font=\sz{8.05}]{6.18}{\y}{\question}
+  \midtxt[font=\sz{8.05}]{12.16}{\y}{\metric}}
+\ruleat{7.33}
+\ruleat{8.35}
+\finish
+\end{frame}
